@@ -1,0 +1,146 @@
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css"
+      integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.24/browser.js"></script>
+    <style>
+      body {
+        background: #fff;
+      }
+      .table-row {
+        background: #fff;
+      }
+      .table-row > div {
+        background: #fff;
+      }
+      .table-header-row {
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="container"></div>
+
+    <script
+      crossorigin
+      src="https://unpkg.com/react@16/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@16/umd/react-dom.development.js"
+    ></script>
+    <script type="text/babel">
+      /*
+    ********** React Shopping Cart
+    *
+    * Instructions: You are building a basic "shopping cart". It will represent the items a user
+    * has already added to their cart - for instance, they have chosen to purchase 5 of 'A Product'.
+    * The shopping cart must have the following functionality
+    *
+    * 1. Display the products in a list. Include "product name", "quantity", and "unit price" for each item
+    *    - Note that quantity is how many of each product they have added to their cart.
+    *    - Note that price listed is PER ITEM, not for the whole quantity.
+    * 2. Allow the user to increase and decrease the quantity of each item.
+    * 3. Display the "Grand Total" (total for all items) on the bottom
+    * 4. Use flexbox or CSS grid to give the cart some basic styling. Each product should be listed in a
+    *     row with clean divides between each item, and between the item list and the totals.
+
+    * Note: The grand total + the total price of each item should
+    * recalculate as user decreases quantity
+    */
+
+      /*
+       * Data for Shopping Cart
+       *
+       * Includes List of Products, Basic User Info
+       */
+      const data = {
+        products: [
+          {
+            name: "A Product",
+            quantity: 5,
+            price: 5.9,
+            id: "123AAAA",
+          },
+          {
+            name: "B Product",
+            quantity: 2,
+            price: 3.99,
+            id: "123BBBB",
+          },
+          {
+            name: "C Product",
+            quantity: 3,
+            price: 1.5,
+            id: "123CCCC",
+          },
+          {
+            name: "D Product",
+            quantity: 5,
+            price: 5.5,
+            id: "123DDDD",
+          },
+        ],
+      };
+
+      /// alternate way to define a component using class - delete if not needed
+      class ShoppingCartClasses extends React.Component {
+        render() {
+          return <div>I'm a Shopping Cart</div>;
+        }
+      }
+
+      const {totalCount, setTotalCount} = React.useState(0);
+
+      const ShoppingCart = ({ data }) => {
+        // console.log('data---------', data)
+        return (
+            // console.log('product---------', product)
+          <table>
+          <th>
+            <div className="table-row table-header-row" id="1">
+              <div>Product</div>
+              <div>quantity</div>
+              <div>Price</div>
+            </div>
+          </th>
+          {data.products.map(product => {
+          return (<td>
+              <div className="table-row" id={product.id}>
+                <div>{product.name}</div>
+                <div>{product.quantity}</div>
+                <div>{product.price}</div>
+                <div>
+                  <button
+                    onClick={(e) => {
+                      console.log("Button clicked");
+                    }}
+                  >
+                    Add
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      console.log("Button clicked");
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+          </td>)
+          })}
+        </table>
+        );
+      };
+
+      ReactDOM.render(
+        <ShoppingCart data={data} />,
+        document.getElementById("app")
+      );
+    </script>
+  </body>
+</html>
